@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <h1 class="mb-4">My To-Do List Indra Juliawan</h1>
+    <h1 class="mb-4">My To-Do List</h1>
 
     @if (session('success'))
         <div class="alert alert-success">
@@ -15,9 +15,9 @@
         $today = Carbon::today();
         $threeDays = $today->copy()->addDays(3);
         $upcomingTasks = $tasks->where('is_completed', false)
-                               ->whereBetween('deadline', [$today, $threeDays])
-                               ->sortBy('deadline')
-                               ->groupBy('status');
+                            ->whereBetween('deadline', [$today, $threeDays])
+                            ->sortBy('deadline')
+                            ->groupBy('status');
     @endphp
 
     @if ($upcomingTasks->isNotEmpty())

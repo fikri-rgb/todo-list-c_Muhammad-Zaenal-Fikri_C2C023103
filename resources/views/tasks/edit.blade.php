@@ -43,7 +43,7 @@
             <select name="user_id" class="form-select">
                 <option value="">-- Tidak Didelegasikan --</option>
                 @foreach ($users as $user)
-                    <option value="{{ $user->id }}" 
+                    <option value="{{ $user->id }}"
                         {{ old('user_id', $task->user_id ?? '') == $user->id ? 'selected' : '' }}>
                         {{ $user->name }}
                     </option>

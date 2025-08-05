@@ -15,7 +15,7 @@
             <div class="d-flex">
                 @auth
                     <span class="me-2">Hello, {{ Auth::User()->name }}</span>
-                    <a class="btn btn-primary" href="{{ route('tasks.create') }}">Add Task</a>
+                    <a class="btn btn-primary me-2" href="{{ route('tasks.create') }}">Add Task</a>
                     <form  action="{{ route ('logout') }}" method="post">
                         @csrf
                         <button class="btn btn-danger" type="submit">Logout</button>
